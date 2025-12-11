@@ -1,0 +1,30 @@
+<%- include('layout', { body: `
+<h2>Citas del paciente ${chatId}</h2>
+
+<a href="/pacientes">⬅ Volver a pacientes</a>
+
+<table>
+  <tr>
+    <th>Servicio</th>
+    <th>Fecha</th>
+    <th>Hora inicio</th>
+    <th>Hora fin</th>
+  </tr>
+
+  ${citas
+    .map((c) => {
+      const fecha = new Date(c.startIso).toLocaleDateString('es-CO');
+      const hora1 = new Date(c.startIso).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+      const hora2 = new Date(c.endIso).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+
+      return `
+        <tr>
+          <td>${c.serviceLabel}</td>
+          <td>${fecha}</td>
+          <td>${hora1}</td>
+          <td>${hora2}</td>
+        </tr>`;
+    })
+    .join("")}
+</table>
+` }) %>

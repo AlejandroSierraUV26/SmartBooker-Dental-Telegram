@@ -1,0 +1,25 @@
+<%- include('layout', { body: `
+<h2>Pacientes registrados</h2>
+
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Teléfono</th>
+    <th>Chat ID</th>
+    <th>Ver citas</th>
+  </tr>
+
+  ${pacientes
+    .map(
+      (p) => `
+    <tr>
+      <td>${p.clientName || "—"}</td>
+      <td>${p.clientPhone || "—"}</td>
+      <td>${p.chatId}</td>
+      <td><a href="/pacientes/${p.chatId}/citas">Ver citas</a></td>
+    </tr>
+  `
+    )
+    .join("")}
+</table>
+` }) %>
